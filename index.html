@@ -13,19 +13,32 @@
 
 <script>
 var currImg = 1;
-function nextImg(){
-document.getElementById("gallery-imgbg").style.backgroundImage = "url('".concat("./images/SBPic", ((++currImg >15)? (currImg=1).toString(): currImg.toString()),"_500x500.jpg')");
+var totalImages = 15;
+
+function showImg() {
+    document.getElementById("gallery-imgbg").src =
+        "./images/SBPic" + currImg + "_500x500.jpg";
 }
 
-function prevImg(){
-document.getElementById("gallery-imgbg").style.backgroundImage = "url('".concat("./images/SBPic", ((--currImg <1)? (currImg=15).toString(): currImg.toString()),"_500x500.jpg')");
+function nextImg() {
+    currImg++;
+
+    if (currImg > totalImages) {
+        currImg = 1;
+    }
+
+    showImg();
 }
 
-  (g=>{var h,a,k,p="The Google Maps JavaScript API",c="google",l="importLibrary",q="__ib__",m=document,b=window;b=b[c]||(b[c]={});var d=b.maps||(b.maps={}),r=new Set,e=new URLSearchParams,u=()=>h||(h=new Promise(async(f,n)=>{await (a=m.createElement("script"));e.set("libraries",[...r]+"");for(k in g)e.set(k.replace(/[A-Z]/g,t=>"_"+t[0].toLowerCase()),g[k]);e.set("callback",c+".maps."+q);a.src=`https://maps.${c}apis.com/maps/api/js?`+e;d[q]=f;a.onerror=()=>h=n(Error(p+" could not load."));a.nonce=m.querySelector("script[nonce]")?.nonce||"";m.head.append(a)}));d[l]?console.warn(p+" only loads once. Ignoring:",g):d[l]=(f,...n)=>r.add(f)&&u().then(()=>d[l](f,...n))})({
-    key: "AIzaSyCobqRJxtQyEkSqSzBWYehY6F57Ij2sCV0",
-    v: "weekly",
-  });
+function prevImg() {
+    currImg--;
 
+    if (currImg < 1) {
+        currImg = totalImages;
+    }
+
+    showImg();
+}
 
 let map;
 async function init() {
@@ -68,13 +81,13 @@ void init();
 
         <nav>
             <ul class="menu">
-                <li><a href="#Home">Home</a></li>
-                <li><a href="#About">About</a></li>
-                <li><a href="#Disciplines">Disciplines</a></li>
-                <li><a href="#JuniorProgramme">Junior Programme</a></li>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Disciplines</a></li>
+                <li><a href="#">Junior Programme</a></li>
                 <li><a href="./history.html">History</a></li>
-                <li><a href="#Gallery">Gallery</a></li>
-                <li><a href="#Contact">Contact</a></li>
+                <li><a href="#">Gallery</a></li>
+                <li><a href="#">Contact</a></li>
             </ul>
         </nav>
 
@@ -84,7 +97,7 @@ void init();
     </div>
 </header>
 
-<section id="Home" class="hero">
+<section class="hero">
 
     <div class="overlay"></div>
 
@@ -106,8 +119,8 @@ void init();
         </p>
 
         <div class="hero-buttons">
-            <a href="#Contact" class="btn-primary">Become a Member</a>
-            <a href="#Contact" class="btn-secondary">Visit The Club</a>
+            <a href="#" class="btn-primary">Become a Member</a>
+            <a href="#" class="btn-secondary">Visit The Club</a>
         </div>
 
     </div>
@@ -140,7 +153,7 @@ void init();
     </div>
 </section>
 
-<section id="About" class="section">
+<section class="section">
 
     <div class="container">
 
@@ -156,52 +169,34 @@ void init();
             <div class="card">
                 <h3>🏆 Historic Heritage</h3>
                 <p>
-                    Founded in 1899, Burnham is one of the UK's longest established target shooting clubs.
+                    Founded in 1899, Burnham is one of the UK's longest
+                    established target shooting clubs.
                 </p>
             </div>
 
             <div class="card">
                 <h3>🎯 Expert Guidance</h3>
                 <p>
-                     Learn safely from experienced NSRA Certified Range Officers, Club Instructors and ISSF Certified Coaches.
+                    Learn safely from experienced range officers and club
+                    members.
                 </p>
             </div>
 
             <div class="card">
                 <h3>👨‍👩‍👧 Family Friendly</h3>
                 <p>
-                    A welcoming environment for adults, families and junior shooters.
+                    A welcoming environment for adults, families and
+                    junior shooters.
                 </p>
             </div>
 
-            <div class="card">
-                <h3>&#x1F9E9; NRA Affiliated Club</h3>
-                <p>
-                    National Rifle Association provides access to MOD and Bisley ranges, competition entry, training courses, and public and employers' liability insurance. 
-                </p>
-            </div>
-
-            <div class="card">
-                <h3>&#x1F9E9; NSRA Affiliated Club</h3>
-                <p>
-                     National Small-bore Rifle Association provides governing body support, club insurance, coaching qualifications, and access to competitions.
-                </p>
-            </div>
-
-            <div class="card">
-                <h3>&#x1F9E9; BCRA Member Club</h3>
-                <p>
-                    Buckinghamshire Rifle Association promotes Target Shooting in the County - including Smallbore, Fullbore , Gallery Rifle, Air Pistol and Rifle
-                </p>
-            </div>			
-			
         </div>
 
     </div>
 
 </section>
 
-<section id="Disciplines" class="section discipline-section">
+<section class="section discipline-section">
 
 <div class="container">
 
@@ -241,17 +236,18 @@ void init();
 	<br/><br/>
     <div class="section-title">
         <h2>Range for Discipline </h2>
-     <img  style="border-radius:20px; width:80%; "  src="./images/RangeUse.jpg" alt="">
+     <img  style="border-radius:20px; height:600px;width:800px; "  src="./images/RangeUse.jpg" alt="">
    </div>	
 </div>
 
 </section>
 
-<section id="JuniorProgramme" class="junior-programme">
+<section class="junior-programme">
 
     <div class="container split">
 
         <div>
+            <!-- img src="https://placehold.co/700x500" alt="" -->
             <img src="./images/Juniors1.jpg" alt="">
         </div>
 
@@ -367,26 +363,42 @@ void init();
 
 </section>
 
-<section id="Gallery" class="section gallery">
 
-<div class="container">
+<section class="section gallery">
+    <div class="container">
 
-    <div class="section-title">
-        <h2>Gallery</h2>
+        <div class="section-title">
+            <h2>Gallery</h2>
+        </div>
+
+        <div class="gallery-viewer">
+
+            <button class="gallery-nav"
+                    type="button"
+                    onclick="prevImg()"
+                    aria-label="Previous photograph">
+                <img src="./images/arrLeft.png"
+                     alt="">
+            </button>
+
+            <img
+                class="gallery-img"
+                id="gallery-imgbg"
+                src="./images/SBPic1_500x500.jpg"
+                alt="Burnham Target Shooting Club photograph">
+
+            <button class="gallery-nav"
+                    type="button"
+                    onclick="nextImg()"
+                    aria-label="Next photograph">
+                <img src="./images/arrRight.png"
+                     alt="">
+            </button>
+
+        </div>
     </div>
-
-    <div class="container" >
-		
-	<div style="position: float; display: flex; justify-content: center;" >
-		<div class="btnNext-left" style="float: left;" onclick="javascript: prevImg();"><span style="display: inline-block; height: 45%; vertical-align: middle;" ></span><img src="./images/arrLeft.png" /></div>
-       		<img class="gallery-img" id="gallery-imgbg" style="background-image:url('./images/SBPic1_500x500.jpg');" alt="Display Image"/>
-		<div class="btnNext-right" style="float: right;" onclick="javascript: nextImg();"><span style="display: inline-block; height: 45%; vertical-align: middle;" ></span><img src="./images/arrRight.png" /></div>
-	</div>
-    </div>
-
-</div>
-
 </section>
+
 
 <section class="new-shooter">
 
@@ -412,7 +424,7 @@ void init();
 
 <div class="container">
 
-<h2 id="Contact" >Contact Us</h2>
+<h2>Contact Us</h2>
 
 <div class="contact-grid">
 
@@ -467,8 +479,7 @@ Send Enquiry
 <h3>Burnham Target Shooting Club</h3>
 
 <p>
-Precision • Discipline • Heritage 
-<br/>Since 1899
+Precision • Discipline • Heritage Since 1899
 </p>
 
 </div>
