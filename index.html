@@ -12,14 +12,22 @@
 <link rel="stylesheet" href="./css/style.css">
 
 <script>
-var currImg = 1;
-var totalImages = 15;
+// Gallery configuration
+let currImg = 1;
+const totalImages = 15;
 
+let touchStartX = 0;
+let touchStartY = 0;
+
+// Display selected photograph
 function showImg() {
-    document.getElementById("gallery-imgbg").src =
+    const galleryImg = document.getElementById("gallery-imgbg");
+
+    galleryImg.src =
         "./images/SBPic" + currImg + "_500x500.jpg";
 }
 
+// Next photograph
 function nextImg() {
     currImg++;
 
@@ -30,6 +38,7 @@ function nextImg() {
     showImg();
 }
 
+// Previous photograph
 function prevImg() {
     currImg--;
 
@@ -39,6 +48,51 @@ function prevImg() {
 
     showImg();
 }
+
+// Initialise swipe navigation
+document.addEventListener("DOMContentLoaded", function () {
+
+    const gallery = document.getElementById("gallery-imgbg");
+
+    if (!gallery) return;
+
+    // Detect where the touch starts
+    gallery.addEventListener("touchstart", function (event) {
+
+        touchStartX = event.changedTouches[0].screenX;
+        touchStartY = event.changedTouches[0].screenY;
+
+    }, { passive: true });
+
+    // Detect where the touch ends
+    gallery.addEventListener("touchend", function (event) {
+
+        const touchEndX = event.changedTouches[0].screenX;
+        const touchEndY = event.changedTouches[0].screenY;
+
+        const differenceX = touchStartX - touchEndX;
+        const differenceY = touchStartY - touchEndY;
+
+        const swipeThreshold = 50;
+
+        // Only respond to horizontal swipes
+        if (
+            Math.abs(differenceX) > swipeThreshold &&
+            Math.abs(differenceX) > Math.abs(differenceY)
+        ) {
+
+            if (differenceX > 0) {
+                // Swipe left
+                nextImg();
+            } else {
+                // Swipe right
+                prevImg();
+            }
+        }
+
+    }, { passive: true });
+
+});
 
   (g=>{var h,a,k,p="The Google Maps JavaScript API",c="google",l="importLibrary",q="__ib__",m=document,b=window;b=b[c]||(b[c]={});var d=b.maps||(b.maps={}),r=new Set,e=new URLSearchParams,u=()=>h||(h=new Promise(async(f,n)=>{await (a=m.createElement("script"));e.set("libraries",[...r]+"");for(k in g)e.set(k.replace(/[A-Z]/g,t=>"_"+t[0].toLowerCase()),g[k]);e.set("callback",c+".maps."+q);a.src=`https://maps.${c}apis.com/maps/api/js?`+e;d[q]=f;a.onerror=()=>h=n(Error(p+" could not load."));a.nonce=m.querySelector("script[nonce]")?.nonce||"";m.head.append(a)}));d[l]?console.warn(p+" only loads once. Ignoring:",g):d[l]=(f,...n)=>r.add(f)&&u().then(()=>d[l](f,...n))})({
     key: "AIzaSyCobqRJxtQyEkSqSzBWYehY6F57Ij2sCV0",
